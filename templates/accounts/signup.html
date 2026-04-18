@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — The Editorial Mint</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006b64", "primary-dim": "#005e57",
+            "on-primary": "#e2fffa", "primary-container": "#7fe6db",
+            "on-primary-container": "#00534d", "background": "#f6faf8",
+            "surface-container-lowest": "#ffffff", "surface-container-low": "#eef5f3",
+            "surface-container": "#e7f0ed", "surface-container-highest": "#d9e5e2",
+            "on-surface": "#2a3433", "on-surface-variant": "#56615f",
+            "outline-variant": "#a9b4b2", "error": "#a83836",
+          },
+          fontFamily: { sans: ["Manrope"] }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24; display:inline-block; line-height:1; }
+  </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex items-center justify-center px-4 py-12">
+
+  <div class="w-full max-w-md">
+
+    <!-- Brand -->
+    <div class="text-center mb-10">
+      <h1 class="text-2xl font-black text-primary tracking-tighter">The Editorial Mint</h1>
+      <p class="text-sm text-on-surface-variant tracking-wide mt-1">Your financial sanctuary</p>
+    </div>
+
+    <!-- Card -->
+    <div class="bg-surface-container-lowest rounded-[2rem] shadow-sm p-10">
+      <h2 class="text-3xl font-extrabold tracking-tight text-on-surface mb-1">Create your sanctuary.</h2>
+      <p class="text-on-surface-variant mb-8">A calm place for your finances.</p>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        <!-- First name -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2" for="id_first_name">First name</label>
+          <input
+            id="id_first_name"
+            name="first_name"
+            type="text"
+            autocomplete="given-name"
+            placeholder="Elena"
+            value="{{ form.first_name.value|default:'' }}"
+            class="w-full bg-surface-container rounded-xl px-4 py-3 text-sm text-on-surface placeholder-outline-variant border-none focus:ring-2 focus:ring-primary-container outline-none transition"
+          />
+          {% if form.first_name.errors %}
+            <p class="text-error text-xs mt-1">{{ form.first_name.errors|join:" " }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Email -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2" for="id_email">Email</label>
+          <input
+            id="id_email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            value="{{ form.email.value|default:'' }}"
+            class="w-full bg-surface-container rounded-xl px-4 py-3 text-sm text-on-surface placeholder-outline-variant border-none focus:ring-2 focus:ring-primary-container outline-none transition"
+          />
+          {% if form.email.errors %}
+            <p class="text-error text-xs mt-1">{{ form.email.errors|join:" " }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Password -->
+        <div class="mb-5">
+          <label class="block text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2" for="id_password1">Password</label>
+          <input
+            id="id_password1"
+            name="password1"
+            type="password"
+            autocomplete="new-password"
+            placeholder="••••••••"
+            class="w-full bg-surface-container rounded-xl px-4 py-3 text-sm text-on-surface placeholder-outline-variant border-none focus:ring-2 focus:ring-primary-container outline-none transition"
+          />
+          {% if form.password1.errors %}
+            <p class="text-error text-xs mt-1">{{ form.password1.errors|join:" " }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="mb-2">
+          <label class="block text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-2" for="id_password2">Confirm password</label>
+          <input
+            id="id_password2"
+            name="password2"
+            type="password"
+            autocomplete="new-password"
+            placeholder="••••••••"
+            class="w-full bg-surface-container rounded-xl px-4 py-3 text-sm text-on-surface placeholder-outline-variant border-none focus:ring-2 focus:ring-primary-container outline-none transition"
+          />
+          {% if form.password2.errors %}
+            <p class="text-error text-xs mt-1">{{ form.password2.errors|join:" " }}</p>
+          {% endif %}
+        </div>
+
+        <!-- Non-field errors -->
+        {% if form.non_field_errors %}
+          <div class="mb-4 p-3 bg-red-50 rounded-xl">
+            {% for error in form.non_field_errors %}
+              <p class="text-error text-sm">{{ error }}</p>
+            {% endfor %}
+          </div>
+        {% endif %}
+
+        <button type="submit" class="w-full mt-6 bg-primary text-on-primary py-4 rounded-xl font-bold text-sm tracking-wide hover:scale-[0.98] transition-transform duration-200 shadow-sm">
+          Create Account
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer link -->
+    <p class="text-center text-sm text-on-surface-variant mt-6">
+      Already have an account?
+      <a href="{% url 'accounts:login' %}" class="text-primary font-bold hover:underline">Sign in</a>
+    </p>
+  </div>
+
+</body>
+</html>

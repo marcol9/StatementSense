@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>{% block title %}The Editorial Mint{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#ffffff",
+            "primary-dim": "#005e57",
+            "surface-tint": "#006b64",
+            "surface-dim": "#d1dcda",
+            "outline": "#727d7b",
+            "on-primary-fixed": "#003e39",
+            "primary": "#006b64",
+            "secondary-dim": "#0e5881",
+            "surface-container-highest": "#d9e5e2",
+            "surface-variant": "#d9e5e2",
+            "on-secondary-fixed-variant": "#1d608a",
+            "surface-container-low": "#eef5f3",
+            "tertiary-dim": "#80422e",
+            "on-error-container": "#6e0a12",
+            "secondary-container": "#cbe6ff",
+            "inverse-on-surface": "#999e9c",
+            "primary-container": "#7fe6db",
+            "on-error": "#fff7f6",
+            "on-primary-container": "#00534d",
+            "on-primary": "#e2fffa",
+            "on-secondary-fixed": "#004366",
+            "tertiary-fixed-dim": "#e8977e",
+            "outline-variant": "#a9b4b2",
+            "on-secondary-container": "#0a5780",
+            "on-surface-variant": "#56615f",
+            "inverse-surface": "#0a0f0e",
+            "on-surface": "#2a3433",
+            "on-secondary": "#f6f9ff",
+            "secondary": "#22648e",
+            "background": "#f6faf8",
+            "primary-fixed": "#7fe6db",
+            "primary-fixed-dim": "#71d7cd",
+            "error-dim": "#67040d",
+            "tertiary-container": "#f7a48b",
+            "secondary-fixed-dim": "#aed9ff",
+            "surface-container": "#e7f0ed",
+            "secondary-fixed": "#cbe6ff",
+            "error": "#a83836",
+            "inverse-primary": "#7fe6db",
+            "surface": "#f6faf8",
+            "error-container": "#fa746f",
+            "on-tertiary": "#fff7f5",
+            "on-tertiary-container": "#5c2615",
+            "tertiary-fixed": "#f7a48b",
+            "on-tertiary-fixed-variant": "#682f1c",
+            "tertiary": "#8e4d39",
+            "on-primary-fixed-variant": "#005d57",
+            "surface-bright": "#f6faf8",
+            "surface-container-high": "#e1eae8",
+            "on-tertiary-fixed": "#3f1103",
+            "on-background": "#2a3433"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          fontFamily: {
+            headline: ["Manrope"],
+            body: ["Manrope"],
+            label: ["Manrope"]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+      display: inline-block;
+      line-height: 1;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-background text-on-surface {% block body_class %}{% endblock %}">
+
+{% block full_page %}
+
+<!-- ── Side Nav ─────────────────────────────────────────────────────────── -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low flex flex-col py-8 pl-4 pr-6 z-40 hidden md:flex">
+  <div class="mb-10 px-2">
+    <h1 class="text-lg font-black text-primary tracking-tighter">The Editorial Mint</h1>
+    <p class="text-sm tracking-wide text-on-surface-variant">Financial Sanctuary</p>
+  </div>
+  <nav class="flex-1 space-y-2">
+    <a class="flex items-center gap-3 px-4 py-3 {% if request.resolver_match.app_name == 'dashboard' %}text-primary font-bold bg-surface-container-lowest rounded-r-full{% else %}text-on-surface-variant hover:translate-x-1 hover:text-primary{% endif %} transition-all duration-300" href="/">
+      <span class="material-symbols-outlined">dashboard</span>
+      <span class="text-sm tracking-wide">Dashboard</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:translate-x-1 hover:text-primary transition-all duration-300" href="#">
+      <span class="material-symbols-outlined">upload_file</span>
+      <span class="text-sm tracking-wide">Statements</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:translate-x-1 hover:text-primary transition-all duration-300" href="#">
+      <span class="material-symbols-outlined">category</span>
+      <span class="text-sm tracking-wide">Categories</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:translate-x-1 hover:text-primary transition-all duration-300" href="#">
+      <span class="material-symbols-outlined">query_stats</span>
+      <span class="text-sm tracking-wide">Insights</span>
+    </a>
+  </nav>
+  <div class="mt-auto space-y-6">
+    <button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:scale-[0.98] transition-transform duration-200">
+      <span class="material-symbols-outlined">add</span>
+      Add Transaction
+    </button>
+    <div class="space-y-1">
+      <a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary transition-all" href="#">
+        <span class="material-symbols-outlined">help</span>
+        <span class="text-sm tracking-wide">Help</span>
+      </a>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:text-primary transition-all w-full text-left">
+          <span class="material-symbols-outlined">logout</span>
+          <span class="text-sm tracking-wide">Sign Out</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</aside>
+
+<!-- ── Top App Bar (glassmorphism) ─────────────────────────────────────── -->
+<header class="fixed top-0 w-full z-50 bg-background/70 backdrop-blur-md flex justify-between items-center px-8 h-16 shadow-sm md:pl-72">
+  <div class="flex items-center gap-8">
+    <span class="md:hidden text-xl font-bold tracking-tighter text-primary">The Editorial Mint</span>
+    <nav class="hidden lg:flex gap-6">
+      <a class="{% if request.resolver_match.app_name == 'dashboard' %}text-primary font-bold border-b-2 border-primary{% else %}text-on-surface-variant hover:bg-surface-container-low{% endif %} py-1 text-sm tracking-tight font-semibold transition-colors px-2 rounded-lg" href="/">Overview</a>
+      <a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg text-sm tracking-tight font-semibold" href="#">Reports</a>
+      <a class="text-on-surface-variant hover:bg-surface-container-low transition-colors px-2 py-1 rounded-lg text-sm tracking-tight font-semibold" href="#">Budgets</a>
+    </nav>
+  </div>
+  <div class="flex items-center gap-4">
+    <div class="relative hidden sm:block">
+      <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+      <input class="bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-sm w-48 focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search insights..." type="text"/>
+    </div>
+    <button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+    <button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+      <span class="material-symbols-outlined">settings</span>
+    </button>
+    <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-xs font-bold select-none">
+      {{ user.first_name|first|upper }}{{ user.last_name|first|upper }}
+    </div>
+  </div>
+</header>
+
+<!-- ── Main Canvas ─────────────────────────────────────────────────────── -->
+<main class="pt-24 pb-12 px-6 md:pl-72 md:pr-12 max-w-7xl mx-auto">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- ── Mobile Bottom Nav ───────────────────────────────────────────────── -->
+<nav class="fixed bottom-0 w-full bg-background/70 backdrop-blur-md md:hidden flex justify-around items-center h-20 px-4 z-50">
+  <a class="flex flex-col items-center gap-1 text-primary" href="/">
+    <span class="material-symbols-outlined text-2xl">dashboard</span>
+    <span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined text-2xl">account_balance</span>
+    <span class="text-[10px] font-bold uppercase tracking-widest">Bank</span>
+  </a>
+  <div class="relative -top-6">
+    <button class="bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center">
+      <span class="material-symbols-outlined text-2xl">add</span>
+    </button>
+  </div>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined text-2xl">bar_chart</span>
+    <span class="text-[10px] font-bold uppercase tracking-widest">Stats</span>
+  </a>
+  <a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+    <span class="material-symbols-outlined text-2xl">person</span>
+    <span class="text-[10px] font-bold uppercase tracking-widest">Profile</span>
+  </a>
+</nav>
+
+{% endblock full_page %}
+
+</body>
+</html>

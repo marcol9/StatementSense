@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bank Statement Upload | The Editorial Mint</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#ffffff",
+                    "primary-dim": "#005e57",
+                    "surface-tint": "#006b64",
+                    "surface-dim": "#d1dcda",
+                    "outline": "#727d7b",
+                    "on-primary-fixed": "#003e39",
+                    "primary": "#006b64",
+                    "secondary-dim": "#0e5881",
+                    "surface-container-highest": "#d9e5e2",
+                    "surface-variant": "#d9e5e2",
+                    "on-secondary-fixed-variant": "#1d608a",
+                    "surface-container-low": "#eef5f3",
+                    "tertiary-dim": "#80422e",
+                    "on-error-container": "#6e0a12",
+                    "secondary-container": "#cbe6ff",
+                    "inverse-on-surface": "#999e9c",
+                    "primary-container": "#7fe6db",
+                    "on-error": "#fff7f6",
+                    "on-primary-container": "#00534d",
+                    "on-primary": "#e2fffa",
+                    "on-secondary-fixed": "#004366",
+                    "tertiary-fixed-dim": "#e8977e",
+                    "outline-variant": "#a9b4b2",
+                    "on-secondary-container": "#0a5780",
+                    "on-surface-variant": "#56615f",
+                    "inverse-surface": "#0a0f0e",
+                    "on-surface": "#2a3433",
+                    "on-secondary": "#f6f9ff",
+                    "secondary": "#22648e",
+                    "background": "#f6faf8",
+                    "primary-fixed": "#7fe6db",
+                    "primary-fixed-dim": "#71d7cd",
+                    "error-dim": "#67040d",
+                    "tertiary-container": "#f7a48b",
+                    "secondary-fixed-dim": "#aed9ff",
+                    "surface-container": "#e7f0ed",
+                    "secondary-fixed": "#cbe6ff",
+                    "error": "#a83836",
+                    "inverse-primary": "#7fe6db",
+                    "surface": "#f6faf8",
+                    "error-container": "#fa746f",
+                    "on-tertiary": "#fff7f5",
+                    "on-tertiary-container": "#5c2615",
+                    "tertiary-fixed": "#f7a48b",
+                    "on-tertiary-fixed-variant": "#682f1c",
+                    "tertiary": "#8e4d39",
+                    "on-primary-fixed-variant": "#005d57",
+                    "surface-bright": "#f6faf8",
+                    "surface-container-high": "#e1eae8",
+                    "on-tertiary-fixed": "#3f1103",
+                    "on-background": "#2a3433"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-header {
+            background: rgba(246, 250, 248, 0.7);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 glass-header shadow-sm dark:shadow-none h-16 flex justify-between items-center px-8">
+<div class="text-xl font-bold tracking-tighter text-primary">The Editorial Mint</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8 items-center mr-8">
+<a class="text-primary font-bold border-b-2 border-primary transition-colors py-1" href="#">Statements</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors py-1" href="#">Dashboard</a>
+<a class="text-on-surface-variant hover:bg-surface-container-low transition-colors py-1" href="#">Insights</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="Close up portrait of a professional woman with a friendly smile, soft natural studio lighting, high-end editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB23xO6RgygeH53aFg-CWP0-wvIzzn2hAHE2VsJSP4r1odjAIgjuelwPrqUhA2zS0QSav50RFQAR0A0B0myvAVOEPg57sxG9oi12yELAYyVG71pCelDIY1ZE7kygB3RtJimlsCVQQVeLpUdLqyN0XdsW9QVevSmhWKC2w5wwJgVI8LTDdPQCumFkqrvtTjQ3VsSeZRJaLxZ8v-t8aB9mJgyV5EMP5JT-fxnvDmIlCwth4jghGAhmruzpx8JJfHXwFz54LsJYOdaDGwO"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Desktop Only) -->
+<aside class="hidden md:flex h-screen w-64 fixed left-0 top-0 bg-surface-container-low flex-col py-8 pl-4 pr-6 z-40">
+<div class="mb-12 pl-4">
+<div class="text-lg font-black text-primary">The Editorial Mint</div>
+<div class="font-manrope text-sm tracking-wide text-on-surface-variant">Financial Sanctuary</div>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:text-primary hover:translate-x-1 duration-300 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-manrope text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-primary font-bold bg-surface-container-lowest rounded-r-full" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span class="font-manrope text-sm tracking-wide">Statements</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:text-primary hover:translate-x-1 duration-300 transition-transform" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="font-manrope text-sm tracking-wide">Categories</span>
+</a>
+<a class="flex items-center gap-3 py-3 px-4 text-on-surface-variant hover:text-primary hover:translate-x-1 duration-300 transition-transform" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="font-manrope text-sm tracking-wide">Insights</span>
+</a>
+</nav>
+<button class="bg-primary text-on-primary py-4 px-6 rounded-xl font-bold text-sm flex items-center justify-center gap-2 mb-8 hover:scale-95 duration-200">
+<span class="material-symbols-outlined text-sm">add</span>
+            Add Transaction
+        </button>
+<div class="pt-8 border-t border-outline-variant/10 space-y-2">
+<a class="flex items-center gap-3 py-2 px-4 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">help</span>
+<span class="font-manrope text-sm tracking-wide">Help</span>
+</a>
+<a class="flex items-center gap-3 py-2 px-4 text-on-surface-variant hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span class="font-manrope text-sm tracking-wide">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-12 px-6 md:ml-64 md:px-12 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12">
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-on-surface mb-2">Import Your History</h1>
+<p class="text-on-surface-variant text-lg max-w-xl">Upload your digital bank statements to seamlessly categorize and analyze your wealth journey.</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Upload Zone & Manual Entry (Bento Cluster) -->
+<div class="lg:col-span-7 space-y-8">
+<!-- Primary Dropzone -->
+<div class="group relative overflow-hidden bg-surface-container-lowest rounded-[2rem] p-12 text-center border-2 border-dashed border-outline-variant/30 hover:border-primary/40 transition-all duration-500">
+<div class="relative z-10 flex flex-col items-center">
+<div class="w-20 h-20 bg-primary-container/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 duration-500">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">cloud_upload</span>
+</div>
+<h3 class="text-2xl font-bold text-on-surface mb-3">Drop your statements here</h3>
+<p class="text-on-surface-variant mb-8 max-w-xs mx-auto">Drag and drop PDF, CSV, or OFX files. We'll handle the rest with architectural precision.</p>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:shadow-lg transition-shadow">
+                            Browse Files
+                        </button>
+</div>
+<!-- Aesthetic Background Accent -->
+<div class="absolute -bottom-12 -right-12 w-48 h-48 bg-primary-container/10 rounded-full blur-3xl group-hover:bg-primary-container/20 duration-500"></div>
+</div>
+<!-- Manual Entry Section -->
+<div class="bg-surface-container-low rounded-[2rem] p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="flex-1">
+<h4 class="text-xl font-bold text-on-surface mb-2">Prefer the manual path?</h4>
+<p class="text-on-surface-variant text-sm">Enter transaction details one-by-one for ultimate granular control.</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 px-6 py-3 bg-surface-container-lowest rounded-full shadow-sm hover:shadow-md transition-shadow">
+<span class="material-symbols-outlined">edit_note</span>
+                        Manual Entry
+                    </button>
+</div>
+</div>
+<!-- Recently Uploaded Files (Asymmetric Side Card) -->
+<div class="lg:col-span-5">
+<div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-bold text-on-surface tracking-tight">Recently Uploaded</h3>
+<span class="text-xs font-bold uppercase tracking-widest text-outline">History</span>
+</div>
+<div class="space-y-6">
+<!-- File Item 1: Processing -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 group hover:bg-surface-container-low transition-colors duration-300">
+<div class="w-12 h-12 bg-secondary-container/30 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate">Sept_Chase_Premium.pdf</p>
+<p class="text-xs text-on-surface-variant">Uploaded 2 mins ago</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider">
+<span class="w-1.5 h-1.5 bg-secondary-dim rounded-full animate-pulse"></span>
+                                    Processing
+                                </span>
+</div>
+</div>
+<!-- File Item 2: Complete -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 group hover:bg-surface-container-low transition-colors duration-300">
+<div class="w-12 h-12 bg-primary-container/30 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate">Amex_Gold_Statement.csv</p>
+<p class="text-xs text-on-surface-variant">Uploaded yesterday</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                    Complete
+                                </span>
+</div>
+</div>
+<!-- File Item 3: Complete -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 group hover:bg-surface-container-low transition-colors duration-300">
+<div class="w-12 h-12 bg-primary-container/30 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate">Savings_Statement_Aug.pdf</p>
+<p class="text-xs text-on-surface-variant">Uploaded 3 days ago</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[12px]">check_circle</span>
+                                    Complete
+                                </span>
+</div>
+</div>
+<!-- File Item 4: Warning (As per design system - Tertiary) -->
+<div class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 group hover:bg-surface-container-low transition-colors duration-300">
+<div class="w-12 h-12 bg-tertiary-container/30 rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary">error</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold text-on-surface truncate">Business_Debit_Draft.pdf</p>
+<p class="text-xs text-on-surface-variant">Failed today</p>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-[10px] font-bold uppercase tracking-wider">
+                                    Needs Attention
+                                </span>
+</div>
+</div>
+</div>
+<button class="w-full mt-8 py-4 text-on-surface-variant text-sm font-bold hover:text-primary transition-colors flex items-center justify-center gap-2 border-t border-outline-variant/10">
+                        View All Statements
+                        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Featured Guidance Section (Asymmetric) -->
+<section class="mt-20">
+<div class="flex items-end justify-between mb-10">
+<div>
+<h2 class="text-2xl font-bold text-on-surface tracking-tight mb-2">Statement Preparation</h2>
+<p class="text-on-surface-variant">How to ensure your data imports with maximum clarity.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container p-8 rounded-[2rem] transition-transform hover:-translate-y-2 duration-300">
+<div class="text-primary mb-4">
+<span class="material-symbols-outlined text-4xl">verified_user</span>
+</div>
+<h4 class="font-bold text-lg mb-2">Secure Parsing</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Your data is parsed locally. Sensitive identity details are never stored on our cloud infrastructure.</p>
+</div>
+<div class="bg-surface-container-high p-8 rounded-[2rem] transition-transform hover:-translate-y-2 duration-300">
+<div class="text-secondary mb-4">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+</div>
+<h4 class="font-bold text-lg mb-2">Smart Categorization</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">Our sanctuary engine automatically tags spending into 40+ high-end lifestyle categories.</p>
+</div>
+<div class="bg-surface-container p-8 rounded-[2rem] transition-transform hover:-translate-y-2 duration-300">
+<div class="text-tertiary mb-4">
+<span class="material-symbols-outlined text-4xl">history_edu</span>
+</div>
+<h4 class="font-bold text-lg mb-2">Formatting Guide</h4>
+<p class="text-sm text-on-surface-variant leading-relaxed">CSV files should include Date, Description, and Amount columns for the cleanest experience.</p>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-surface-container-lowest glass-header h-20 flex justify-around items-center px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Dash</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">upload_file</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Upload</span>
+</a>
+<div class="relative -top-4">
+<button class="bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">query_stats</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-on-surface-variant" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Account</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Editorial Mint - Financial Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "primary-dim": "#005e57",
+                        "surface-tint": "#006b64",
+                        "surface-dim": "#d1dcda",
+                        "outline": "#727d7b",
+                        "on-primary-fixed": "#003e39",
+                        "primary": "#006b64",
+                        "secondary-dim": "#0e5881",
+                        "surface-container-highest": "#d9e5e2",
+                        "surface-variant": "#d9e5e2",
+                        "on-secondary-fixed-variant": "#1d608a",
+                        "surface-container-low": "#eef5f3",
+                        "tertiary-dim": "#80422e",
+                        "on-error-container": "#6e0a12",
+                        "secondary-container": "#cbe6ff",
+                        "inverse-on-surface": "#999e9c",
+                        "primary-container": "#7fe6db",
+                        "on-error": "#fff7f6",
+                        "on-primary-container": "#00534d",
+                        "on-primary": "#e2fffa",
+                        "on-secondary-fixed": "#004366",
+                        "tertiary-fixed-dim": "#e8977e",
+                        "outline-variant": "#a9b4b2",
+                        "on-secondary-container": "#0a5780",
+                        "on-surface-variant": "#56615f",
+                        "inverse-surface": "#0a0f0e",
+                        "on-surface": "#2a3433",
+                        "on-secondary": "#f6f9ff",
+                        "secondary": "#22648e",
+                        "background": "#f6faf8",
+                        "primary-fixed": "#7fe6db",
+                        "primary-fixed-dim": "#71d7cd",
+                        "error-dim": "#67040d",
+                        "tertiary-container": "#f7a48b",
+                        "secondary-fixed-dim": "#aed9ff",
+                        "surface-container": "#e7f0ed",
+                        "secondary-fixed": "#cbe6ff",
+                        "error": "#a83836",
+                        "inverse-primary": "#7fe6db",
+                        "surface": "#f6faf8",
+                        "error-container": "#fa746f",
+                        "on-tertiary": "#fff7f5",
+                        "on-tertiary-container": "#5c2615",
+                        "tertiary-fixed": "#f7a48b",
+                        "on-tertiary-fixed-variant": "#682f1c",
+                        "tertiary": "#8e4d39",
+                        "on-primary-fixed-variant": "#005d57",
+                        "surface-bright": "#f6faf8",
+                        "surface-container-high": "#e1eae8",
+                        "on-tertiary-fixed": "#3f1103",
+                        "on-background": "#2a3433"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-[#eef5f3] dark:bg-[#2a3433] flex flex-col py-8 pl-4 pr-6 z-40 hidden md:flex">
+<div class="mb-10 px-2">
+<h1 class="text-lg font-black text-[#006b64] dark:text-[#7fe6db] tracking-tighter">The Editorial Mint</h1>
+<p class="font-manrope text-sm tracking-wide text-[#56615f] dark:text-[#a9b4b2]">Financial Sanctuary</p>
+</div>
+<nav class="flex-1 space-y-2">
+<a class="flex items-center gap-3 px-4 py-3 text-[#006b64] dark:text-[#7fe6db] font-bold bg-[#ffffff] dark:bg-[#3d4a48] rounded-r-full transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm tracking-wide">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#56615f] dark:text-[#a9b4b2] hover:translate-x-1 hover:text-[#006b64] dark:hover:text-[#7fe6db] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-manrope text-sm tracking-wide">Statements</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#56615f] dark:text-[#a9b4b2] hover:translate-x-1 hover:text-[#006b64] dark:hover:text-[#7fe6db] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="font-manrope text-sm tracking-wide">Categories</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#56615f] dark:text-[#a9b4b2] hover:translate-x-1 hover:text-[#006b64] dark:hover:text-[#7fe6db] transition-all duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="query_stats">query_stats</span>
+<span class="font-manrope text-sm tracking-wide">Insights</span>
+</a>
+</nav>
+<div class="mt-auto space-y-6">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm hover:scale-[0.98] transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Add Transaction
+            </button>
+<div class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-[#56615f] dark:text-[#a9b4b2] hover:text-[#006b64] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-manrope text-sm tracking-wide">Help</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#56615f] dark:text-[#a9b4b2] hover:text-[#006b64] transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-manrope text-sm tracking-wide">Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f6faf8]/70 dark:bg-[#2a3433]/70 backdrop-blur-md flex justify-between items-center px-8 h-16 shadow-sm dark:shadow-none md:pl-72">
+<div class="flex items-center gap-8">
+<span class="md:hidden text-xl font-bold tracking-tighter text-[#006b64]">The Editorial Mint</span>
+<nav class="hidden lg:flex gap-6">
+<a class="text-[#006b64] dark:text-[#7fe6db] font-bold border-b-2 border-[#006b64] py-1 text-sm tracking-tight font-semibold" href="#">Overview</a>
+<a class="text-[#56615f] dark:text-[#a9b4b2] hover:bg-[#eef5f3] dark:hover:bg-[#3d4a48] transition-colors px-2 py-1 rounded-lg text-sm tracking-tight font-semibold" href="#">Reports</a>
+<a class="text-[#56615f] dark:text-[#a9b4b2] hover:bg-[#eef5f3] dark:hover:bg-[#3d4a48] transition-colors px-2 py-1 rounded-lg text-sm tracking-tight font-semibold" href="#">Budgets</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-highest border-none rounded-full py-2 pl-10 pr-4 text-sm w-48 focus:ring-2 focus:ring-primary-container transition-all" placeholder="Search insights..." type="text"/>
+</div>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="User profile" class="w-8 h-8 rounded-full object-cover" data-alt="professional portrait of a confident woman with a warm smile in a brightly lit modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACc-CPyjv9ChQNkHZ4tUQuEe8KDtiHwIcGWBXRilpkhakceQGGwCjTFFfG2ppsqSnmQ1nG9nOd9V8KH49yfiG24OrMI6FAtS_d8txyDciSSTnIjKCJu5Ms0TDvSOYe87uoPPVEEmosmX1Wo9zDx0Vrjl8UN8dvlWZEJCwrr13P0shEf7s-aNduJEtrV-qP7rJxo7fanm6JmXPctPop1U_WLOI_6YpS76etSzB1CPas1w7V2inY1QigRG4TxL2gKHEd3DFmy0kK7ASa"/>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pt-24 pb-12 px-6 md:pl-72 md:pr-12 max-w-7xl mx-auto">
+<!-- Welcome Hero Section (Asymmetrical Layout) -->
+<section class="flex flex-col md:flex-row justify-between items-start gap-8 mb-12">
+<div class="max-w-xl">
+<h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface mb-3">Welcome back, Elena.</h2>
+<p class="text-on-surface-variant text-lg leading-relaxed">Your financial sanctuary is in perfect balance. You've stayed 12% below your spending goals this month.</p>
+</div>
+<div class="bg-primary-container/20 p-6 rounded-3xl flex items-center gap-4 border border-primary/5">
+<div class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div>
+<p class="text-xs font-bold uppercase tracking-widest text-primary mb-1">Mint Insight</p>
+<p class="text-sm font-semibold text-on-surface">Switching your gym pass could save $45 monthly.</p>
+</div>
+</div>
+</section>
+<!-- Summary Cards Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Total Spent Card -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-secondary-container rounded-2xl text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<span class="text-xs font-bold text-outline-variant bg-surface-container-low px-3 py-1 rounded-full">+4.2% vs last month</span>
+</div>
+<p class="label-md uppercase tracking-[0.05em] text-on-surface-variant mb-1 font-bold">Total Spent</p>
+<h3 class="text-4xl font-extrabold tracking-tight text-on-surface">$3,420.50</h3>
+</div>
+<!-- Remaining Budget Card -->
+<div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-6">
+<div class="p-3 bg-primary-container rounded-2xl text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="savings">savings</span>
+</div>
+<span class="text-xs font-bold text-primary bg-primary-container/30 px-3 py-1 rounded-full">On Track</span>
+</div>
+<p class="label-md uppercase tracking-[0.05em] text-on-surface-variant mb-1 font-bold">Remaining Budget</p>
+<h3 class="text-4xl font-extrabold tracking-tight text-on-surface">$1,579.50</h3>
+</div>
+<!-- Savings Goal (Asymmetric visual) -->
+<div class="bg-surface-container p-8 rounded-[2rem] relative overflow-hidden group">
+<div class="relative z-10">
+<p class="label-md uppercase tracking-[0.05em] text-on-surface-variant mb-1 font-bold">Dream Retreat Fund</p>
+<h3 class="text-4xl font-extrabold tracking-tight text-on-surface mb-4">75%</h3>
+<div class="w-full bg-surface-container-highest h-4 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed-dim w-3/4 rounded-full"></div>
+</div>
+<p class="text-sm text-on-surface-variant mt-4 font-medium">$3,750 of $5,000 saved</p>
+</div>
+<!-- Abstract decorative element -->
+<div class="absolute -bottom-8 -right-8 w-32 h-32 bg-primary-container/30 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+</div>
+</div>
+<!-- Main Analytics & Activity Section (2-Column Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Spending Chart (Large Area Chart Visual) -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+<div>
+<h4 class="text-2xl font-bold tracking-tight text-on-surface">Spending Flow</h4>
+<p class="text-on-surface-variant">Daily expenditures across all sanctuary accounts</p>
+</div>
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-4 py-1.5 text-xs font-bold bg-surface-container-lowest rounded-lg shadow-sm text-primary">WEEK</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant">MONTH</button>
+<button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant">YEAR</button>
+</div>
+</div>
+<!-- Simulated Area Chart -->
+<div class="relative h-64 w-full flex items-end gap-2 px-2">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between py-2">
+<div class="border-b border-outline-variant/5 w-full"></div>
+<div class="border-b border-outline-variant/5 w-full"></div>
+<div class="border-b border-outline-variant/10 w-full"></div>
+<div class="border-b border-outline-variant/5 w-full"></div>
+</div>
+<!-- Bars/Area (High-end styling) -->
+<div class="relative flex-1 bg-primary-container/20 h-[40%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 h-2/3 rounded-t-lg"></div>
+</div>
+<div class="relative flex-1 bg-primary-container/20 h-[60%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 h-3/4 rounded-t-lg"></div>
+</div>
+<div class="relative flex-1 bg-primary-container/20 h-[85%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-2/3 rounded-t-lg">
+<div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-[10px] px-2 py-1 rounded hidden group-hover:block">$420</div>
+</div>
+</div>
+<div class="relative flex-1 bg-primary-container/20 h-[55%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 h-1/2 rounded-t-lg"></div>
+</div>
+<div class="relative flex-1 bg-primary-container/20 h-[70%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 h-2/3 rounded-t-lg"></div>
+</div>
+<div class="relative flex-1 bg-primary-container/20 h-[95%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary h-1/2 rounded-t-lg"></div>
+</div>
+<div class="relative flex-1 bg-primary-container/20 h-[45%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+<div class="absolute inset-x-0 bottom-0 bg-primary/40 h-3/4 rounded-t-lg"></div>
+</div>
+</div>
+<div class="flex justify-between mt-6 px-2 text-[10px] font-bold text-outline-variant uppercase tracking-widest">
+<span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+</div>
+</div>
+<!-- Recent Activity Section -->
+<div class="bg-surface-container-low p-8 rounded-[2rem]">
+<div class="flex justify-between items-center mb-8">
+<h4 class="text-xl font-bold tracking-tight text-on-surface">Recent Activity</h4>
+<button class="text-xs font-bold text-primary hover:underline">View All</button>
+</div>
+<div class="space-y-4">
+<!-- Transaction 1 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-white transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="coffee">coffee</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Brew &amp; Co</p>
+<p class="text-xs text-on-surface-variant font-medium">Coffee &amp; Dining</p>
+</div>
+</div>
+<p class="font-bold text-on-surface">-$12.50</p>
+</div>
+<!-- Transaction 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-white transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">The Minimalist Store</p>
+<p class="text-xs text-on-surface-variant font-medium">Lifestyle</p>
+</div>
+</div>
+<p class="font-bold text-on-surface">-$84.00</p>
+</div>
+<!-- Transaction 3 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-white transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Zenith Yoga Studio</p>
+<p class="text-xs text-on-surface-variant font-medium">Wellness</p>
+</div>
+</div>
+<p class="font-bold text-on-surface">-$120.00</p>
+</div>
+<!-- Transaction 4 -->
+<div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center justify-between group cursor-pointer hover:bg-white transition-all">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-xl bg-tertiary-container/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined" data-icon="local_florist">local_florist</span>
+</div>
+<div>
+<p class="font-bold text-on-surface text-sm">Botanical Blooms</p>
+<p class="text-xs text-on-surface-variant font-medium">Home</p>
+</div>
+</div>
+<p class="font-bold text-on-surface">-$45.20</p>
+</div>
+</div>
+<!-- Bottom Decorative Callout -->
+<div class="mt-8 p-6 bg-gradient-to-br from-primary to-primary-dim rounded-2xl text-on-primary">
+<p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Monthly Goal</p>
+<p class="text-sm font-medium mb-4 leading-relaxed">Save $500 this month to unlock your 'Wealth Wellness' badge.</p>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+<span class="text-xs font-bold">You are 82% there</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Articles (Editorial Style) -->
+</main>
+<!-- Mobile Bottom Navigation Shell (As per mandate) -->
+<nav class="fixed bottom-0 w-full bg-[#f6faf8]/70 backdrop-blur-md md:hidden flex justify-around items-center h-20 px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-[#006b64]" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="dashboard" data-weight="fill">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#56615f]" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="account_balance">account_balance</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Bank</span>
+</a>
+<div class="relative -top-6">
+<button class="bg-primary text-on-primary w-14 h-14 rounded-full shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl" data-icon="add">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-[#56615f]" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="bar_chart">bar_chart</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Stats</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#56615f]" href="#">
+<span class="material-symbols-outlined text-2xl" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -1,0 +1,166 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — The Editorial Mint{% endblock %}
+
+{% block content %}
+
+<!-- ── Welcome Hero (Asymmetrical Layout) ─────────────────────────────── -->
+<section class="flex flex-col md:flex-row justify-between items-start gap-8 mb-12">
+  <div class="max-w-xl">
+    <h2 class="text-4xl md:text-5xl font-extrabold tracking-tight text-on-surface mb-3">
+      Welcome back, {{ user.first_name|default:user.email }}.
+    </h2>
+    <p class="text-on-surface-variant text-lg leading-relaxed">
+      Your financial sanctuary is in perfect balance. You've stayed 12% below your spending goals this month.
+    </p>
+  </div>
+  <div class="bg-primary-container/20 p-6 rounded-3xl flex items-center gap-4 border border-primary/5 shrink-0">
+    <div class="w-12 h-12 bg-primary rounded-2xl flex items-center justify-center text-on-primary">
+      <span class="material-symbols-outlined">auto_awesome</span>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-primary mb-1">Mint Insight</p>
+      <p class="text-sm font-semibold text-on-surface">{{ mint_insight }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── Summary Cards Bento Grid ───────────────────────────────────────── -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+
+  <!-- Total Spent -->
+  <div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm hover:shadow-md transition-shadow">
+    <div class="flex justify-between items-start mb-6">
+      <div class="p-3 bg-secondary-container rounded-2xl text-on-secondary-container">
+        <span class="material-symbols-outlined">account_balance_wallet</span>
+      </div>
+      <span class="text-xs font-bold text-outline-variant bg-surface-container-low px-3 py-1 rounded-full">{{ total_spent_delta }}</span>
+    </div>
+    <p class="text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-1">Total Spent</p>
+    <h3 class="text-4xl font-extrabold tracking-tight text-on-surface">{{ total_spent }}</h3>
+  </div>
+
+  <!-- Remaining Budget -->
+  <div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm hover:shadow-md transition-shadow">
+    <div class="flex justify-between items-start mb-6">
+      <div class="p-3 bg-primary-container rounded-2xl text-on-primary-container">
+        <span class="material-symbols-outlined">savings</span>
+      </div>
+      <span class="text-xs font-bold text-primary bg-primary-container/30 px-3 py-1 rounded-full">On Track</span>
+    </div>
+    <p class="text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-1">Remaining Budget</p>
+    <h3 class="text-4xl font-extrabold tracking-tight text-on-surface">{{ remaining_budget }}</h3>
+  </div>
+
+  <!-- Savings Goal -->
+  <div class="bg-surface-container p-8 rounded-[2rem] relative overflow-hidden group">
+    <div class="relative z-10">
+      <p class="text-xs font-bold uppercase tracking-[0.05em] text-on-surface-variant mb-1">{{ savings_goal_label }}</p>
+      <h3 class="text-4xl font-extrabold tracking-tight text-on-surface mb-4">{{ savings_goal_pct }}%</h3>
+      <div class="w-full bg-surface-container-highest h-4 rounded-full overflow-hidden">
+        <div class="h-full w-3/4 bg-gradient-to-r from-primary to-primary-fixed-dim rounded-full"></div>
+      </div>
+      <p class="text-sm text-on-surface-variant mt-4 font-medium">{{ savings_goal_saved }} of {{ savings_goal_target }} saved</p>
+    </div>
+    <div class="absolute -bottom-8 -right-8 w-32 h-32 bg-primary-container/30 rounded-full blur-3xl group-hover:scale-150 transition-transform duration-700"></div>
+  </div>
+
+</div>
+
+<!-- ── Analytics & Activity Grid ──────────────────────────────────────── -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+  <!-- Spending Flow Chart -->
+  <div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
+    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-10 gap-4">
+      <div>
+        <h4 class="text-2xl font-bold tracking-tight text-on-surface">Spending Flow</h4>
+        <p class="text-on-surface-variant">Daily expenditures across all sanctuary accounts</p>
+      </div>
+      <div class="flex bg-surface-container-low p-1 rounded-xl">
+        <button class="px-4 py-1.5 text-xs font-bold bg-surface-container-lowest rounded-lg shadow-sm text-primary">WEEK</button>
+        <button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant">MONTH</button>
+        <button class="px-4 py-1.5 text-xs font-bold text-on-surface-variant">YEAR</button>
+      </div>
+    </div>
+
+    <!-- Bar chart -->
+    <div class="relative h-64 w-full flex items-end gap-2 px-2">
+      <div class="absolute inset-0 flex flex-col justify-between py-2">
+        <div class="border-b border-outline-variant/5 w-full"></div>
+        <div class="border-b border-outline-variant/5 w-full"></div>
+        <div class="border-b border-outline-variant/10 w-full"></div>
+        <div class="border-b border-outline-variant/5 w-full"></div>
+      </div>
+      <!-- Bars (static placeholder heights matching mockup) -->
+      <div class="relative flex-1 bg-primary-container/20 h-[40%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary/40 h-2/3 rounded-t-lg"></div>
+      </div>
+      <div class="relative flex-1 bg-primary-container/20 h-[60%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary/40 h-3/4 rounded-t-lg"></div>
+      </div>
+      <div class="relative flex-1 bg-primary-container/20 h-[85%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary h-2/3 rounded-t-lg">
+          <div class="absolute -top-10 left-1/2 -translate-x-1/2 bg-on-surface text-surface text-[10px] px-2 py-1 rounded hidden group-hover:block whitespace-nowrap">$420</div>
+        </div>
+      </div>
+      <div class="relative flex-1 bg-primary-container/20 h-[55%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary/40 h-1/2 rounded-t-lg"></div>
+      </div>
+      <div class="relative flex-1 bg-primary-container/20 h-[70%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary/40 h-2/3 rounded-t-lg"></div>
+      </div>
+      <div class="relative flex-1 bg-primary-container/20 h-[95%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary h-1/2 rounded-t-lg"></div>
+      </div>
+      <div class="relative flex-1 bg-primary-container/20 h-[45%] rounded-t-xl group hover:bg-primary-container/40 transition-colors">
+        <div class="absolute inset-x-0 bottom-0 bg-primary/40 h-3/4 rounded-t-lg"></div>
+      </div>
+    </div>
+    <div class="flex justify-between mt-6 px-2 text-[10px] font-bold text-outline-variant uppercase tracking-widest">
+      <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+    </div>
+  </div>
+
+  <!-- Recent Activity -->
+  <div class="bg-surface-container-low p-8 rounded-[2rem]">
+    <div class="flex justify-between items-center mb-8">
+      <h4 class="text-xl font-bold tracking-tight text-on-surface">Recent Activity</h4>
+      <button class="text-xs font-bold text-primary hover:underline">View All</button>
+    </div>
+
+    <div class="space-y-4">
+      {% for tx in transactions %}
+      <div class="bg-surface-container-lowest p-4 rounded-2xl flex items-center justify-between cursor-pointer hover:bg-white transition-all">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl
+            {% if tx.color == 'primary' %}bg-primary-container/30 text-primary
+            {% elif tx.color == 'secondary' %}bg-secondary-container/30 text-secondary
+            {% else %}bg-tertiary-container/30 text-tertiary{% endif %}
+            flex items-center justify-center">
+            <span class="material-symbols-outlined">{{ tx.icon }}</span>
+          </div>
+          <div>
+            <p class="font-bold text-on-surface text-sm">{{ tx.name }}</p>
+            <p class="text-xs text-on-surface-variant font-medium">{{ tx.category }}</p>
+          </div>
+        </div>
+        <p class="font-bold text-on-surface">{{ tx.amount }}</p>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Monthly Goal callout -->
+    <div class="mt-8 p-6 bg-gradient-to-br from-primary to-primary-dim rounded-2xl text-on-primary">
+      <p class="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">Monthly Goal</p>
+      <p class="text-sm font-medium mb-4 leading-relaxed">{{ monthly_goal_text }}</p>
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">trending_up</span>
+        <span class="text-xs font-bold">You are {{ monthly_goal_pct }}% there</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
