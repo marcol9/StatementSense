@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}Statements | The Editorial Mint{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="mb-12">
+  <h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Import Your History</h1>
+  <p class="text-on-surface-variant text-lg max-w-xl">Upload your bank statements to seamlessly categorize and analyze your wealth journey.</p>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <div class="mb-6 px-5 py-3 rounded-xl text-sm font-semibold
+      {% if message.tags == 'error' %}bg-error-container text-on-error-container
+      {% else %}bg-primary-container text-on-primary-container{% endif %}">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+  <!-- Upload Zone + Manual Entry -->
+  <div class="lg:col-span-7 space-y-8">
+
+    <!-- Drop Zone -->
+    <div id="drop-zone"
+         class="group relative overflow-hidden bg-surface-container-lowest rounded-[2rem] p-12 text-center border-2 border-dashed border-outline-variant/30 hover:border-primary/40 transition-all duration-500">
+      <form id="upload-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input id="file-input" name="file" type="file" accept=".csv" class="hidden"/>
+        <div class="relative z-10 flex flex-col items-center">
+          <div class="w-20 h-20 bg-primary-container/30 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 duration-500">
+            <span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings:'FILL' 1;">cloud_upload</span>
+          </div>
+          <h3 class="text-2xl font-bold text-on-surface mb-3">Drop your statements here</h3>
+          <p class="text-on-surface-variant mb-2 max-w-xs mx-auto">Drag and drop a CSV file. We'll handle the rest.</p>
+          <p id="file-name" class="text-sm text-primary font-semibold mb-6 hidden"></p>
+
+          {% if form.file.errors %}
+            <p class="text-sm text-error font-semibold mb-4">{{ form.file.errors|join:", " }}</p>
+          {% endif %}
+
+          <div class="flex gap-3">
+            <button type="button" onclick="document.getElementById('file-input').click()"
+                    class="bg-primary text-on-primary px-8 py-3 rounded-full font-bold hover:shadow-lg transition-shadow">
+              Browse Files
+            </button>
+            <button id="upload-btn" type="submit"
+                    class="hidden bg-surface-container text-on-surface px-8 py-3 rounded-full font-bold hover:shadow-lg transition-shadow">
+              Upload
+            </button>
+          </div>
+        </div>
+        <!-- Background accent -->
+        <div class="absolute -bottom-12 -right-12 w-48 h-48 bg-primary-container/10 rounded-full blur-3xl group-hover:bg-primary-container/20 duration-500"></div>
+      </form>
+    </div>
+
+    <!-- Manual Entry -->
+    <div class="bg-surface-container-low rounded-[2rem] p-10 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex-1">
+        <h4 class="text-xl font-bold text-on-surface mb-2">Prefer the manual path?</h4>
+        <p class="text-on-surface-variant text-sm">Enter transaction details one-by-one for ultimate granular control.</p>
+      </div>
+      <button class="text-primary font-bold flex items-center gap-2 px-6 py-3 bg-surface-container-lowest rounded-full shadow-sm hover:shadow-md transition-shadow">
+        <span class="material-symbols-outlined">edit_note</span>
+        Manual Entry
+      </button>
+    </div>
+  </div>
+
+  <!-- Recently Uploaded -->
+  <div class="lg:col-span-5">
+    <div class="bg-surface-container-lowest rounded-[2rem] p-8 shadow-sm">
+      <div class="flex items-center justify-between mb-8">
+        <h3 class="text-xl font-bold text-on-surface tracking-tight">Recently Uploaded</h3>
+        <span class="text-xs font-bold uppercase tracking-widest text-outline">History</span>
+      </div>
+
+      {% if recent_statements %}
+        <div class="space-y-4">
+          {% for stmt in recent_statements %}
+            <a href="{% url 'statements:detail' stmt.pk %}"
+               class="flex items-center gap-4 p-4 rounded-2xl bg-surface-container-low/50 hover:bg-surface-container-low transition-colors duration-300 group">
+              <!-- Icon -->
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0
+                {% if stmt.status == 'complete' %}bg-primary-container/30
+                {% elif stmt.status == 'processing' %}bg-secondary-container/30
+                {% else %}bg-tertiary-container/30{% endif %}">
+                <span class="material-symbols-outlined
+                  {% if stmt.status == 'complete' %}text-primary
+                  {% elif stmt.status == 'processing' %}text-secondary
+                  {% else %}text-tertiary{% endif %}">
+                  {% if stmt.status == 'error' %}error{% else %}description{% endif %}
+                </span>
+              </div>
+              <!-- Name + time -->
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-bold text-on-surface truncate">
+                  {% if stmt.period %}{{ stmt.period }}{% else %}{{ stmt.original_filename }}{% endif %}
+                </p>
+                <p class="text-xs text-on-surface-variant">{{ stmt.uploaded_at|timesince }} ago</p>
+              </div>
+              <!-- Status badge -->
+              {% if stmt.status == 'processing' %}
+                <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <span class="w-1.5 h-1.5 bg-secondary-dim rounded-full animate-pulse"></span>
+                  Processing
+                </span>
+              {% elif stmt.status == 'complete' %}
+                <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-container text-on-primary-container text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  <span class="material-symbols-outlined text-[12px]">check_circle</span>
+                  Complete
+                </span>
+              {% else %}
+                <span class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-container text-on-tertiary-container text-[10px] font-bold uppercase tracking-wider whitespace-nowrap">
+                  Needs Attention
+                </span>
+              {% endif %}
+            </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-sm text-on-surface-variant text-center py-8">No statements uploaded yet.</p>
+      {% endif %}
+
+      <button class="w-full mt-8 py-4 text-on-surface-variant text-sm font-bold hover:text-primary transition-colors flex items-center justify-center gap-2 border-t border-outline-variant/10">
+        View All Statements
+        <span class="material-symbols-outlined text-sm">arrow_forward</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Guidance Section -->
+<section class="mt-20">
+  <div class="mb-10">
+    <h2 class="text-2xl font-bold text-on-surface tracking-tight mb-2">Statement Preparation</h2>
+    <p class="text-on-surface-variant">How to ensure your data imports with maximum clarity.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-surface-container p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300">
+      <div class="text-primary mb-4"><span class="material-symbols-outlined text-4xl">verified_user</span></div>
+      <h4 class="font-bold text-lg mb-2">Secure Parsing</h4>
+      <p class="text-sm text-on-surface-variant leading-relaxed">Your data is parsed locally. Sensitive identity details are never stored on cloud infrastructure.</p>
+    </div>
+    <div class="bg-surface-container-high p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300">
+      <div class="text-secondary mb-4"><span class="material-symbols-outlined text-4xl" style="font-variation-settings:'FILL' 1;">magic_button</span></div>
+      <h4 class="font-bold text-lg mb-2">Smart Categorization</h4>
+      <p class="text-sm text-on-surface-variant leading-relaxed">Our engine automatically tags spending into 40+ lifestyle categories.</p>
+    </div>
+    <div class="bg-surface-container p-8 rounded-[2rem] hover:-translate-y-2 transition-transform duration-300">
+      <div class="text-tertiary mb-4"><span class="material-symbols-outlined text-4xl">history_edu</span></div>
+      <h4 class="font-bold text-lg mb-2">Formatting Guide</h4>
+      <p class="text-sm text-on-surface-variant leading-relaxed">CSV files should include <strong>Date</strong>, <strong>Description</strong>, and <strong>Amount</strong> columns for the cleanest experience.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_head %}
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("file-input");
+    const label = document.getElementById("file-name");
+    const uploadBtn = document.getElementById("upload-btn");
+    const dropZone = document.getElementById("drop-zone");
+
+    function handleFile(file) {
+      if (!file) return;
+      input.files = (() => { const dt = new DataTransfer(); dt.items.add(file); return dt.files; })();
+      label.textContent = file.name;
+      label.classList.remove("hidden");
+      uploadBtn.classList.remove("hidden");
+    }
+
+    input.addEventListener("change", () => handleFile(input.files[0]));
+
+    dropZone.addEventListener("dragover", (e) => { e.preventDefault(); dropZone.classList.add("border-primary/60"); });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("border-primary/60"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("border-primary/60");
+      handleFile(e.dataTransfer.files[0]);
+    });
+  });
+</script>
+{% endblock %}

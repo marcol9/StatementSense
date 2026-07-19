@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Editorial Mint - Design Tokens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#f6f9ff",
+                        "surface-container-highest": "#d9e5e2",
+                        "background": "#f6faf8",
+                        "surface-variant": "#d9e5e2",
+                        "on-error-container": "#6e0a12",
+                        "surface-container": "#e7f0ed",
+                        "outline": "#727d7b",
+                        "primary": "#006b64",
+                        "on-secondary-container": "#0a5780",
+                        "error": "#a83836",
+                        "on-secondary-fixed-variant": "#1d608a",
+                        "surface-bright": "#f6faf8",
+                        "inverse-surface": "#0a0f0e",
+                        "secondary-fixed-dim": "#aed9ff",
+                        "on-background": "#2a3433",
+                        "surface-container-high": "#e1eae8",
+                        "on-primary-container": "#00534d",
+                        "secondary": "#22648e",
+                        "tertiary-dim": "#80422e",
+                        "primary-fixed": "#7fe6db",
+                        "on-tertiary-fixed-variant": "#682f1c",
+                        "on-error": "#fff7f6",
+                        "primary-fixed-dim": "#71d7cd",
+                        "surface": "#f6faf8",
+                        "on-tertiary-fixed": "#3f1103",
+                        "inverse-primary": "#7fe6db",
+                        "outline-variant": "#a9b4b2",
+                        "on-secondary-fixed": "#004366",
+                        "on-surface": "#2a3433",
+                        "inverse-on-surface": "#999e9c",
+                        "on-tertiary": "#fff7f5",
+                        "tertiary": "#8e4d39",
+                        "tertiary-fixed-dim": "#e8977e",
+                        "on-tertiary-container": "#5c2615",
+                        "error-dim": "#67040d",
+                        "on-primary-fixed": "#003e39",
+                        "secondary-dim": "#0e5881",
+                        "surface-tint": "#006b64",
+                        "secondary-container": "#cbe6ff",
+                        "tertiary-container": "#f7a48b",
+                        "error-container": "#fa746f",
+                        "on-primary-fixed-variant": "#005d57",
+                        "tertiary-fixed": "#f7a48b",
+                        "on-primary": "#e2fffa",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-dim": "#d1dcda",
+                        "on-surface-variant": "#56615f",
+                        "primary-dim": "#005e57",
+                        "surface-container-low": "#eef5f3",
+                        "primary-container": "#7fe6db",
+                        "secondary-fixed": "#cbe6ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar Navigation Shell -->
+<nav class="bg-white/70 dark:bg-emerald-950/70 backdrop-blur-md fixed top-0 w-full z-50 flex justify-between items-center px-8 h-20 transition-opacity">
+<div class="flex items-center gap-2">
+<span class="text-xl font-extrabold text-emerald-900 dark:text-emerald-50 tracking-tighter uppercase">Editorial Mint</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-manrope text-sm font-bold tracking-widest uppercase text-emerald-900 dark:text-emerald-50 border-b-2 border-emerald-900 py-1 transition-opacity" href="#">Sanctuary</a>
+<a class="font-manrope text-sm font-bold tracking-widest uppercase text-emerald-900/50 dark:text-emerald-50/50 hover:opacity-80 transition-opacity" href="#">Vault</a>
+<a class="font-manrope text-sm font-bold tracking-widest uppercase text-emerald-900/50 dark:text-emerald-50/50 hover:opacity-80 transition-opacity" href="#">Insights</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 p-2 hover:opacity-80 transition-all scale-95 active:scale-90" data-icon="notifications">notifications</button>
+<button class="material-symbols-outlined text-emerald-900 dark:text-emerald-50 p-2 hover:opacity-80 transition-all scale-95 active:scale-90" data-icon="settings">settings</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="professional portrait of a curator in a minimalist art gallery setting with soft neutral lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDngcIAVsCFs3qc9roM74WvtMt0ZyrRgd7PYzqBsruiSIgUqCQlZ5SdplR9n0jUq68hFq6U7yORAqCgSA70oKLw2OKG-dZQ6OHN70Kc2YxHiP_NNR26yOqNpMztyhoc2nk_smMG6ZYylUGvbrve98JoNeduaTFjT4G_a4v31Ys2WUqudQqdljgr8zxg_yiqahA2ENL2IPPk7vm-YCRrc0moEm8Uk5d1mGHweZvBQbNpvXGgNJ6DYbv4mLvlAgqahFO0F62hRg1b5-Rp"/>
+</div>
+</div>
+</nav>
+<!-- Main Canvas -->
+<main class="pt-32 pb-24 px-6 md:px-12 max-w-7xl mx-auto space-y-24">
+<!-- Header Section -->
+<header class="max-w-3xl">
+<p class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-4">The Financial Sanctuary</p>
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface leading-[1.1]">Design Tokens</h1>
+<p class="mt-6 text-xl text-on-surface-variant leading-relaxed">A curated collection of visual attributes that define the Editorial Mint experience. Our aesthetic values serenity, clarity, and intentionality.</p>
+</header>
+<!-- Color Palette Section -->
+<section class="space-y-12">
+<div class="flex items-end justify-between border-b border-primary/5 pb-4">
+<h2 class="text-2xl font-bold tracking-tight">Color Palette</h2>
+<span class="text-[10px] font-bold tracking-widest uppercase opacity-40">01 / Tone &amp; Depth</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Primary Swatch -->
+<div class="space-y-4">
+<div class="h-40 rounded-lg bg-primary flex items-end p-6">
+<span class="text-on-primary font-bold text-lg">#006B64</span>
+</div>
+<div>
+<p class="font-bold text-sm">Primary Pine</p>
+<p class="text-xs text-on-surface-variant">Brand identity and core actions.</p>
+</div>
+</div>
+<!-- Surface Low Swatch -->
+<div class="space-y-4">
+<div class="h-40 rounded-lg bg-surface-container-low flex items-end p-6 border border-primary/5">
+<span class="text-on-surface font-bold text-lg">#EEF5F3</span>
+</div>
+<div>
+<p class="font-bold text-sm">Sanctuary Base</p>
+<p class="text-xs text-on-surface-variant">Surface-container-low for main backgrounds.</p>
+</div>
+</div>
+<!-- Secondary Swatch -->
+<div class="space-y-4">
+<div class="h-40 rounded-lg bg-secondary flex items-end p-6">
+<span class="text-on-secondary font-bold text-lg">#22648E</span>
+</div>
+<div>
+<p class="font-bold text-sm">Oceanic Blue</p>
+<p class="text-xs text-on-surface-variant">Secondary accents and categorization.</p>
+</div>
+</div>
+<!-- Surface Lowest Swatch -->
+<div class="space-y-4">
+<div class="h-40 rounded-lg bg-surface-container-lowest shadow-sm flex items-end p-6 border border-primary/5">
+<span class="text-on-surface font-bold text-lg">#FFFFFF</span>
+</div>
+<div>
+<p class="font-bold text-sm">Pure Surface</p>
+<p class="text-xs text-on-surface-variant">Used for elevated floating cards.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Typography Section -->
+<section class="space-y-12">
+<div class="flex items-end justify-between border-b border-primary/5 pb-4">
+<h2 class="text-2xl font-bold tracking-tight">Typography</h2>
+<span class="text-[10px] font-bold tracking-widest uppercase opacity-40">02 / Manrope Rhythm</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-8 md:p-12 space-y-16">
+<div class="grid md:grid-cols-3 gap-8 items-start">
+<div class="col-span-1">
+<p class="text-[10px] font-bold tracking-widest uppercase text-primary/60">Display Bold</p>
+</div>
+<div class="col-span-2">
+<h3 class="text-5xl font-extrabold tracking-tighter leading-none">Curated Wealth.</h3>
+<p class="mt-2 text-on-surface-variant text-sm italic">3rem (48px) - Extra-bold, -0.05em tracking</p>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 items-start">
+<div class="col-span-1">
+<p class="text-[10px] font-bold tracking-widest uppercase text-primary/60">Headline Bold</p>
+</div>
+<div class="col-span-2">
+<h4 class="text-2xl font-bold tracking-tight">Financial Sanctuary Approach</h4>
+<p class="mt-2 text-on-surface-variant text-sm italic">1.5rem (24px) - Bold, -0.02em tracking</p>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 items-start">
+<div class="col-span-1">
+<p class="text-[10px] font-bold tracking-widest uppercase text-primary/60">Body Medium</p>
+</div>
+<div class="col-span-2">
+<p class="text-base leading-relaxed max-w-xl">Every piece of data is treated with the reverence of a high-end lifestyle magazine. We reject sterile fintech for digital mindfulness.</p>
+<p class="mt-2 text-on-surface-variant text-sm italic">1rem (16px) - Regular/Medium, 1.6 line-height</p>
+</div>
+</div>
+<div class="grid md:grid-cols-3 gap-8 items-start">
+<div class="col-span-1">
+<p class="text-[10px] font-bold tracking-widest uppercase text-primary/60">Label Small</p>
+</div>
+<div class="col-span-2">
+<p class="text-[10px] font-bold tracking-[0.2em] uppercase text-on-surface">Category Allocation</p>
+<p class="mt-2 text-on-surface-variant text-sm italic">0.625rem (10px) - Bold, 0.2em tracking</p>
+</div>
+</div>
+</div>
+</section>
+<!-- UI Components Showcase -->
+<section class="space-y-12">
+<div class="flex items-end justify-between border-b border-primary/5 pb-4">
+<h2 class="text-2xl font-bold tracking-tight">UI Components</h2>
+<span class="text-[10px] font-bold tracking-widest uppercase opacity-40">03 / Interactive Elements</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<!-- Buttons & Actions -->
+<div class="space-y-8">
+<h5 class="text-sm font-bold uppercase tracking-widest text-primary/60">Action Styles</h5>
+<div class="flex flex-wrap gap-4 items-center">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-bold text-sm transition-all hover:opacity-90 active:scale-95">Primary Action</button>
+<button class="bg-surface-container-highest text-primary px-8 py-4 rounded-xl font-bold text-sm transition-all hover:bg-surface-variant active:scale-95">Secondary</button>
+<button class="text-primary px-6 py-4 rounded-xl font-bold text-sm transition-all hover:bg-primary/5 active:scale-95">Ghost Button</button>
+</div>
+</div>
+<!-- Forms -->
+<div class="space-y-8">
+<h5 class="text-sm font-bold uppercase tracking-widest text-primary/60">Form Elements</h5>
+<div class="space-y-4">
+<div class="relative">
+<label class="absolute -top-2 left-4 px-1 bg-background text-[10px] font-bold uppercase tracking-widest text-primary">Input Label</label>
+<input class="w-full bg-transparent border-2 border-surface-container-highest rounded-xl px-4 py-4 focus:border-primary focus:ring-0 transition-colors" placeholder="Enter amount..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<input checked="" class="w-5 h-5 rounded border-2 border-primary text-primary focus:ring-primary/20 cursor-pointer" type="checkbox"/>
+<span class="text-sm text-on-surface-variant">Agree to quarterly rebalancing</span>
+</div>
+</div>
+</div>
+<!-- Cards & Elevation -->
+<div class="space-y-8 md:col-span-2">
+<h5 class="text-sm font-bold uppercase tracking-widest text-primary/60">Tonal Layering &amp; Cards</h5>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="bg-surface-container-low rounded-lg p-8 space-y-4">
+<p class="text-[10px] font-bold tracking-widest uppercase opacity-40">Flat Surface</p>
+<div class="h-24 bg-surface-container rounded-lg"></div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-8 space-y-4">
+<p class="text-[10px] font-bold tracking-widest uppercase opacity-40">Elevated (Lowest)</p>
+<div class="h-24 bg-surface-container-lowest rounded-lg shadow-sm"></div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-8 space-y-4 relative overflow-hidden">
+<p class="text-[10px] font-bold tracking-widest uppercase opacity-40">Interactive State</p>
+<div class="h-24 bg-primary rounded-lg shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary text-3xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Iconography & Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-12">
+<div class="space-y-12">
+<div class="flex items-end justify-between border-b border-primary/5 pb-4">
+<h2 class="text-2xl font-bold tracking-tight">Iconography</h2>
+<span class="text-[10px] font-bold tracking-widest uppercase opacity-40">04 / Material Light</span>
+</div>
+<div class="grid grid-cols-4 gap-8">
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="spa">spa</span>
+<span class="text-[10px] font-medium opacity-50">spa</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="text-[10px] font-medium opacity-50">wallet</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="analytics">analytics</span>
+<span class="text-[10px] font-medium opacity-50">analytics</span>
+</div>
+<div class="flex flex-col items-center gap-2">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="psychology">psychology</span>
+<span class="text-[10px] font-medium opacity-50">insights</span>
+</div>
+</div>
+</div>
+<div class="space-y-12">
+<div class="flex items-end justify-between border-b border-primary/5 pb-4">
+<h2 class="text-2xl font-bold tracking-tight">Spacing System</h2>
+<span class="text-[10px] font-bold tracking-widest uppercase opacity-40">05 / 4px Base</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-1 h-1 bg-primary"></div>
+<span class="text-xs font-mono opacity-60">4px (0.25rem)</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-4 h-4 bg-primary"></div>
+<span class="text-xs font-mono opacity-60">16px (1rem) - Default Radius</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-8 h-8 bg-primary rounded-lg"></div>
+<span class="text-xs font-mono opacity-60">32px (2rem) - Card Radius</span>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary rounded-xl"></div>
+<span class="text-xs font-mono opacity-60">48px (3rem) - Large Radius</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar Navigation Shell (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 bg-white/70 dark:bg-emerald-950/70 backdrop-blur-md rounded-t-lg shadow-sm">
+<a class="flex flex-col items-center justify-center bg-emerald-100 dark:bg-emerald-800 text-emerald-900 dark:text-emerald-50 rounded-full px-6 py-2 transition-all scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="spa">spa</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase">Sanctuary</span>
+</a>
+<a class="flex flex-col items-center justify-center text-emerald-900/40 dark:text-emerald-50/40 px-6 py-2 hover:bg-emerald-50/50 dark:hover:bg-emerald-900/50 transition-all scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase">Vault</span>
+</a>
+<a class="flex flex-col items-center justify-center text-emerald-900/40 dark:text-emerald-50/40 px-6 py-2 hover:bg-emerald-50/50 dark:hover:bg-emerald-900/50 transition-all scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase">Insights</span>
+</a>
+<a class="flex flex-col items-center justify-center text-emerald-900/40 dark:text-emerald-50/40 px-6 py-2 hover:bg-emerald-50/50 dark:hover:bg-emerald-900/50 transition-all scale-98 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-manrope text-[10px] font-bold tracking-widest uppercase">Profile</span>
+</a>
+</nav>
+</body></html>

@@ -61,6 +61,14 @@ local_settings.py
 db.sqlite3
 db.sqlite3-journal
 
+# Uploaded user files (bank statements and other sensitive uploads)
+media/
+
+# Secrets / environment config
+.env
+*.env
+secrets.json
+
 # Flask stuff:
 instance/
 .webassets-cache

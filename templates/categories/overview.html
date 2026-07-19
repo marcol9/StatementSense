@@ -1,0 +1,443 @@
+{% extends "base.html" %}
+
+{% block title %}Spending Categories | The Editorial Mint{% endblock %}
+
+{% block content %}
+
+<!-- ── Page Header ──────────────────────────────────────────────────────── -->
+<div class="mb-12">
+  <p class="text-primary font-bold tracking-[0.2em] uppercase text-xs mb-3">Financial Breakdown</p>
+  <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+    <div>
+      <h1 class="text-4xl font-extrabold tracking-tight text-on-surface leading-tight">Spending Categories</h1>
+      <p class="mt-2 text-on-surface-variant text-sm">Automatically categorised from your uploaded statements.</p>
+    </div>
+
+    <!-- Period filter -->
+    {% if statements %}
+    <form method="get" class="flex-shrink-0">
+      <div class="relative">
+        <label class="absolute -top-2 left-4 px-1 bg-background text-[10px] font-bold uppercase tracking-widest text-primary z-10">Statement</label>
+        <select name="period"
+                onchange="this.form.submit()"
+                class="appearance-none bg-surface-container-lowest border-2 border-surface-container-highest rounded-xl px-5 py-3 pr-10 text-sm font-semibold text-on-surface focus:border-primary focus:ring-0 transition-colors min-w-[220px]">
+          <option value="" {% if not selected_pk %}selected{% endif %}>All statements</option>
+          {% for s in statements %}
+            <option value="{{ s.pk }}" {% if selected_pk == s.pk %}selected{% endif %}>
+              {% if s.period %}{{ s.period }}{% else %}{{ s.original_filename }}{% endif %}
+            </option>
+          {% endfor %}
+        </select>
+        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-base">expand_more</span>
+      </div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+
+<!-- ── Summary Strip ────────────────────────────────────────────────────── -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+  <div class="bg-surface-container-lowest rounded-[2rem] p-7 shadow-sm">
+    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-3">Total Spent</p>
+    <p class="text-3xl font-extrabold text-on-surface tracking-tight">{{ total_spent }}</p>
+  </div>
+  <div class="bg-surface-container-lowest rounded-[2rem] p-7 shadow-sm">
+    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-3">Transactions</p>
+    <p class="text-3xl font-extrabold text-on-surface tracking-tight">{{ total_transactions }}</p>
+  </div>
+  <div class="bg-surface-container-lowest rounded-[2rem] p-7 shadow-sm">
+    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-outline mb-3">Top Category</p>
+    <p class="text-2xl font-extrabold text-on-surface tracking-tight truncate">{{ top_category }}</p>
+  </div>
+</div>
+
+<!-- ── Category Breakdown ───────────────────────────────────────────────── -->
+<section class="mb-14">
+  <div class="flex items-end justify-between border-b border-primary/5 pb-4 mb-8">
+    <h2 class="text-xl font-bold tracking-tight">Category Breakdown</h2>
+    <span class="text-[10px] font-bold tracking-widest uppercase opacity-40">01 / Allocation</span>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+    {% for cat in categories %}
+    <div class="category-card bg-surface-container-lowest rounded-[2rem] p-7 shadow-sm flex flex-col gap-5 hover:shadow-md transition-all duration-300 cursor-pointer select-none"
+         data-category="{{ cat.name }}"
+         title="Click to filter transactions">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-4">
+          <div class="w-11 h-11 rounded-xl {{ cat.color_class.bg }} flex items-center justify-center flex-shrink-0">
+            <span class="material-symbols-outlined {{ cat.color_class.text }}">{{ cat.icon }}</span>
+          </div>
+          <div>
+            <p class="font-bold text-sm text-on-surface leading-tight">{{ cat.name }}</p>
+            <p class="text-xs text-outline mt-0.5">{{ cat.count }} transaction{{ cat.count|pluralize }}</p>
+          </div>
+        </div>
+        <p class="text-lg font-extrabold text-on-surface whitespace-nowrap">{{ cat.amount_display }}</p>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="space-y-1.5">
+        <div class="h-1.5 bg-surface-container-low rounded-full overflow-hidden">
+          <div class="h-full {{ cat.color_class.bar }} rounded-full transition-all duration-700"
+               style="width: {{ cat.pct }}%"></div>
+        </div>
+        <p class="text-[10px] font-bold text-outline tracking-wider uppercase">{{ cat.pct }}% of spending</p>
+      </div>
+    </div>
+
+    {% empty %}
+    <div class="col-span-3 bg-surface-container-lowest rounded-[2rem] px-8 py-20 text-center">
+      <span class="material-symbols-outlined text-5xl text-outline block mb-4">analytics</span>
+      <p class="font-bold text-on-surface mb-1">No spending data yet</p>
+      <p class="text-sm text-on-surface-variant">
+        <a href="{% url 'statements:upload' %}" class="text-primary hover:underline">Upload a statement</a>
+        to see your category breakdown.
+      </p>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- ── Transaction List ─────────────────────────────────────────────────── -->
+{% if transactions %}
+<section id="transactions-section">
+  <div class="flex items-end justify-between border-b border-primary/5 pb-4 mb-8">
+    <div class="flex items-center gap-3">
+      <h2 class="text-xl font-bold tracking-tight" id="tx-section-title">Transactions</h2>
+      <button id="clear-filter-btn"
+              class="hidden text-[10px] font-bold uppercase tracking-widest text-primary border border-primary/30 rounded-full px-3 py-1 hover:bg-primary/5 transition-colors"
+              title="Show all transactions">
+        Clear filter ✕
+      </button>
+    </div>
+    <span class="text-[10px] font-bold tracking-widest uppercase opacity-40">02 / Detail</span>
+    <div class="flex items-center gap-2">
+      <button id="sort-date-btn"
+              class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-primary border border-primary/30 rounded-full px-3 py-1 hover:bg-primary/5 transition-colors"
+              data-order="desc" title="Sort by date">
+        <span class="material-symbols-outlined text-sm">calendar_today</span>
+        <span id="sort-date-label">Newest</span>
+      </button>
+      <button id="sort-amount-btn"
+              class="flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest text-outline border border-outline/20 rounded-full px-3 py-1 hover:bg-primary/5 hover:text-primary hover:border-primary/30 transition-colors"
+              data-order="" title="Sort by amount">
+        <span class="material-symbols-outlined text-sm">payments</span>
+        <span id="sort-amount-label">Amount</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="bg-surface-container-lowest rounded-[2rem] shadow-sm overflow-hidden">
+    {% for tx in transactions %}
+    <div class="tx-row flex items-center justify-between px-7 py-4
+                border-b border-primary/5 last:border-0
+                hover:bg-surface-container-low transition-colors duration-150"
+         data-category="{{ tx.category }}"
+         data-merchant="{{ tx.merchant }}">
+      <div class="flex items-center gap-4 min-w-0">
+        <!-- Row icon – updated dynamically when category changes -->
+        <div class="cat-icon-wrap w-9 h-9 rounded-xl {{ tx.color_class.bg }} flex items-center justify-center flex-shrink-0">
+          <span class="material-symbols-outlined text-sm {{ tx.color_class.text }}">{{ tx.icon }}</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-semibold text-sm text-on-surface truncate">{{ tx.description }}</p>
+          <!-- Category picker -->
+          <div class="relative flex items-center gap-1.5 mt-0.5 cat-picker-wrapper"
+               data-tx-id="{{ tx.tx_id }}"
+               data-merchant="{{ tx.merchant }}"
+               data-set-category-url="{% url 'categories:set_category' %}">
+            <button type="button"
+                    class="cat-pill-btn flex items-center gap-1 text-xs font-semibold text-outline hover:text-primary transition-colors group">
+              <span class="cat-pill-label">{{ tx.category }}</span>
+              <span class="material-symbols-outlined text-[13px] opacity-0 group-hover:opacity-50 transition-opacity">expand_more</span>
+            </button>
+            {% if tx.overridden %}
+            <span class="override-badge text-[9px] font-bold uppercase tracking-widest text-primary opacity-70 override-badge-{{ tx.tx_id|slugify }}">edited</span>
+            {% else %}
+            <span class="override-badge text-[9px] font-bold uppercase tracking-widest text-primary opacity-70 hidden override-badge-{{ tx.tx_id|slugify }}">edited</span>
+            {% endif %}
+            <!-- Dropdown -->
+            <div class="cat-dropdown hidden z-[9999]
+                        bg-surface-container-lowest rounded-2xl shadow-xl
+                        border border-primary/5 min-w-[190px] py-1.5
+                        max-h-72 overflow-y-auto" style="position:fixed">
+              {% for cat in categories %}
+              <button type="button"
+                      class="cat-option w-full flex items-center gap-3 px-3.5 py-2 hover:bg-surface-container-low transition-colors"
+                      data-value="{{ cat.name }}"
+                      data-icon="{{ cat.icon }}"
+                      data-bg="{{ cat.color_class.bg }}"
+                      data-text="{{ cat.color_class.text }}">
+                <div class="w-6 h-6 rounded-lg {{ cat.color_class.bg }} flex items-center justify-center flex-shrink-0">
+                  <span class="material-symbols-outlined text-[13px] {{ cat.color_class.text }}">{{ cat.icon }}</span>
+                </div>
+                <span class="text-xs font-semibold text-on-surface flex-1 text-left">{{ cat.name }}</span>
+                <span class="material-symbols-outlined text-[14px] text-primary check-icon {% if cat.name != tx.category %}invisible{% endif %}">check</span>
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-4 ml-6 flex-shrink-0">
+        {% if tx.date_display %}
+        <p class="text-xs text-outline hidden sm:block" data-date="{{ tx.date_val|default:'' }}">{{ tx.date_display }}</p>
+        {% endif %}
+        <p class="font-bold text-sm text-error" data-amount="{{ tx.amount }}">{{ tx.amount_display }}</p>
+      </div>
+    </div>
+    {% endfor %}
+
+    {% if transactions|length == 100 %}
+    <p class="text-center text-xs text-outline py-4 border-t border-primary/5">
+      Showing first 100 transactions.
+    </p>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+<script>
+// ── Category picker ──────────────────────────────────────────────────────
+(function() {
+  // Open / close a single dropdown — uses fixed positioning to escape overflow:hidden containers
+  function openDropdown(wrapper) {
+    const dropdown = wrapper.querySelector('.cat-dropdown');
+    const btn = wrapper.querySelector('.cat-pill-btn');
+    const rect = btn.getBoundingClientRect();
+    dropdown.style.top  = (rect.bottom + 4) + 'px';
+    dropdown.style.left = rect.left + 'px';
+    dropdown.classList.remove('hidden');
+  }
+  function closeDropdown(wrapper) {
+    wrapper.querySelector('.cat-dropdown').classList.add('hidden');
+  }
+  function closeAll() {
+    document.querySelectorAll('.cat-picker-wrapper').forEach(closeDropdown);
+  }
+
+  document.querySelectorAll('.cat-picker-wrapper').forEach(function(wrapper) {
+    const btn    = wrapper.querySelector('.cat-pill-btn');
+    const label  = wrapper.querySelector('.cat-pill-label');
+    const badge  = wrapper.querySelector('.override-badge');
+    const row    = wrapper.closest('.tx-row');
+    const txId   = wrapper.dataset.txId;
+    const url    = wrapper.dataset.setCategoryUrl;
+    const merchant = wrapper.dataset.merchant || '';
+
+    // Toggle dropdown on pill click
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isOpen = !wrapper.querySelector('.cat-dropdown').classList.contains('hidden');
+      closeAll();
+      if (!isOpen) openDropdown(wrapper);
+    });
+
+    // Pick an option
+    wrapper.querySelectorAll('.cat-option').forEach(function(opt) {
+      opt.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const category = this.dataset.value;
+
+        // Update pill label
+        label.textContent = category;
+
+        // Update check marks
+        wrapper.querySelectorAll('.check-icon').forEach(function(ic) {
+          ic.classList.add('invisible');
+        });
+        this.querySelector('.check-icon').classList.remove('invisible');
+
+        // Update row icon
+        const iconWrap = row.querySelector('.cat-icon-wrap');
+        if (iconWrap) {
+          // Strip old bg/text classes and apply new ones
+          iconWrap.className = iconWrap.className
+            .replace(/\bbg-\S+/g, '').replace(/\btext-\S+/g, '').trim();
+          iconWrap.className += ' cat-icon-wrap w-9 h-9 rounded-xl ' +
+            this.dataset.bg + ' flex items-center justify-center flex-shrink-0';
+          const iconSpan = iconWrap.querySelector('span');
+          iconSpan.textContent = this.dataset.icon;
+          iconSpan.className = 'material-symbols-outlined text-sm ' + this.dataset.text;
+        }
+
+        // Update row filter data
+        if (row) row.dataset.category = category;
+
+        // Update ALL other rows from the same merchant
+        if (merchant) {
+          document.querySelectorAll('.tx-row[data-merchant="' + merchant + '"]').forEach(function(sibRow) {
+            if (sibRow === row) return;
+            sibRow.dataset.category = category;
+            // Update the sibling's pill label
+            const sibLabel = sibRow.querySelector('.cat-pill-label');
+            if (sibLabel) sibLabel.textContent = category;
+            // Update sibling check marks
+            const sibWrapper = sibRow.querySelector('.cat-picker-wrapper');
+            if (sibWrapper) {
+              sibWrapper.querySelectorAll('.cat-option').forEach(function(o) {
+                o.querySelector('.check-icon').classList.toggle('invisible', o.dataset.value !== category);
+              });
+            }
+            // Update sibling icon
+            const sibIconWrap = sibRow.querySelector('.cat-icon-wrap');
+            if (sibIconWrap) {
+              sibIconWrap.className = sibIconWrap.className
+                .replace(/\bbg-\S+/g, '').replace(/\btext-\S+/g, '').trim();
+              sibIconWrap.className += ' cat-icon-wrap w-9 h-9 rounded-xl ' +
+                opt.dataset.bg + ' flex items-center justify-center flex-shrink-0';
+              const sibSpan = sibIconWrap.querySelector('span');
+              sibSpan.textContent = opt.dataset.icon;
+              sibSpan.className = 'material-symbols-outlined text-sm ' + opt.dataset.text;
+            }
+            // Show edited badge on sibling
+            const sibBadge = sibRow.querySelector('.override-badge');
+            if (sibBadge) sibBadge.classList.remove('hidden');
+          });
+        }
+
+        closeDropdown(wrapper);
+
+        // Persist
+        fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-CSRFToken': '{{ csrf_token }}' },
+          body: JSON.stringify({ tx_id: txId, category: category, merchant: merchant }),
+        })
+        .then(function(r) { return r.json(); })
+        .then(function(data) {
+          if (data.ok && badge) badge.classList.remove('hidden');
+        });
+      });
+    });
+  });
+
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', closeAll);
+})();
+
+// ── Category card filter ─────────────────────────────────────────────────
+(function() {
+  const cards = document.querySelectorAll('.category-card');
+  const rows = document.querySelectorAll('.tx-row');
+  const section = document.getElementById('transactions-section');
+  const titleEl = document.getElementById('tx-section-title');
+  const clearBtn = document.getElementById('clear-filter-btn');
+  let activeCategory = null;
+
+  function applyFilter(category) {
+    rows.forEach(function(row) {
+      if (!category || row.dataset.category === category) {
+        row.style.display = '';
+      } else {
+        row.style.display = 'none';
+      }
+    });
+  }
+
+  function setActive(category) {
+    activeCategory = category;
+    cards.forEach(function(card) {
+      if (category && card.dataset.category === category) {
+        card.classList.add('ring-2', 'ring-primary', 'ring-offset-2', 'shadow-md');
+      } else {
+        card.classList.remove('ring-2', 'ring-primary', 'ring-offset-2', 'shadow-md');
+      }
+    });
+    if (category) {
+      titleEl.textContent = category;
+      clearBtn.classList.remove('hidden');
+      // Scroll to transactions section
+      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      titleEl.textContent = 'Transactions';
+      clearBtn.classList.add('hidden');
+    }
+    applyFilter(category);
+  }
+
+  cards.forEach(function(card) {
+    card.addEventListener('click', function() {
+      const cat = this.dataset.category;
+      setActive(activeCategory === cat ? null : cat);
+    });
+  });
+
+  clearBtn.addEventListener('click', function() {
+    setActive(null);
+  });
+})();
+
+// ── Sort (date & amount) ─────────────────────────────────────────────────
+(function() {
+  const dateBtn   = document.getElementById('sort-date-btn');
+  const amountBtn = document.getElementById('sort-amount-btn');
+  const dateLabel   = document.getElementById('sort-date-label');
+  const amountLabel = document.getElementById('sort-amount-label');
+  if (!dateBtn || !amountBtn) return;
+  const container = document.querySelector('#transactions-section .bg-surface-container-lowest');
+
+  const activeClass   = ['text-primary','border-primary/30','bg-primary/5'];
+  const inactiveClass = ['text-outline','border-outline/20'];
+
+  function setActive(btn, label, text) {
+    [dateBtn, amountBtn].forEach(function(b) {
+      b.classList.remove(...activeClass);
+      b.classList.add(...inactiveClass);
+    });
+    btn.classList.remove(...inactiveClass);
+    btn.classList.add(...activeClass);
+    label.textContent = text;
+  }
+
+  function sortRows(compareFn) {
+    const rows = Array.from(container.querySelectorAll('.tx-row'));
+    rows.sort(compareFn);
+    rows.forEach(function(r) { container.appendChild(r); });
+  }
+
+  // Default: newest first
+  setActive(dateBtn, dateLabel, 'Newest');
+  sortRows(function(a, b) {
+    const da = a.querySelector('[data-date]')?.dataset.date || '';
+    const db = b.querySelector('[data-date]')?.dataset.date || '';
+    if (!da && !db) return 0;
+    if (!da) return 1;
+    if (!db) return -1;
+    return db.localeCompare(da);
+  });
+
+  dateBtn.addEventListener('click', function() {
+    const order = this.dataset.order === 'desc' ? 'asc' : 'desc';
+    this.dataset.order = order;
+    const label = order === 'desc' ? 'Newest' : 'Oldest';
+    setActive(dateBtn, dateLabel, label);
+    amountBtn.dataset.order = '';
+    sortRows(function(a, b) {
+      const da = a.querySelector('[data-date]')?.dataset.date || '';
+      const db = b.querySelector('[data-date]')?.dataset.date || '';
+      if (!da && !db) return 0;
+      if (!da) return 1;
+      if (!db) return -1;
+      return order === 'desc' ? db.localeCompare(da) : da.localeCompare(db);
+    });
+  });
+
+  amountBtn.addEventListener('click', function() {
+    const order = this.dataset.order === 'desc' ? 'asc' : 'desc';
+    this.dataset.order = order;
+    const label = order === 'desc' ? 'Highest' : 'Lowest';
+    setActive(amountBtn, amountLabel, label);
+    dateBtn.dataset.order = '';
+    sortRows(function(a, b) {
+      const aa = parseFloat(a.querySelector('[data-amount]')?.dataset.amount || '0');
+      const ab = parseFloat(b.querySelector('[data-amount]')?.dataset.amount || '0');
+      // amounts are negative; largest absolute value = most negative number
+      return order === 'desc' ? aa - ab : ab - aa;
+    });
+  });
+})();
+</script>
+
+{% endblock %}

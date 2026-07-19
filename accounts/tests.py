@@ -36,7 +36,7 @@ class SignupViewTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 200)
-        self.assertFormError(response, "form", "email", "Custom user with this Email already exists.")
+        self.assertFormError(response.context["form"], "email", "Custom user with this Email already exists.")
 
     def test_mismatched_passwords_shows_error(self):
         response = self.client.post(
@@ -49,7 +49,7 @@ class SignupViewTests(TestCase):
             },
         )
         self.assertEqual(response.status_code, 200)
-        self.assertFormError(response, "form", "password2", "The two password fields didn’t match.")
+        self.assertFormError(response.context["form"], "password2", "The two password fields didn\u2019t match.")
 
 
 class LoginViewTests(TestCase):
@@ -75,8 +75,7 @@ class LoginViewTests(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertFormError(
-            response,
-            "form",
+            response.context["form"],
             None,
             "Please enter a correct email and password. Note that both fields may be case-sensitive.",
         )
@@ -88,8 +87,7 @@ class LoginViewTests(TestCase):
         )
         self.assertEqual(response.status_code, 200)
         self.assertFormError(
-            response,
-            "form",
+            response.context["form"],
             None,
             "Please enter a correct email and password. Note that both fields may be case-sensitive.",
         )
